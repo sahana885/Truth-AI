@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Forecast - Farmer Support Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🌾AI-KRISHI SATHI</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="market.html">Market</a></li>
+          <li class="nav-item"><a class="nav-link active" href="weather.html">Weather</a></li>
+          <li class="nav-item"><a class="nav-link" href="agmarknet.html">Agmarknet</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="container">
+      <h1>Weather Forecast</h1>
+      <p>Plan your farming activities with accurate weather predictions</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container mt-5">
+    <!-- Location Selector -->
+    <section class="mb-4">
+      <div class="feature-card p-4">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <h3>Select Your Location</h3>
+            <div class="row">
+              <div class="col-md-6">
+                <select class="form-select mb-3" id="stateSelect">
+                  <option value="">Select State...</option>
+                  <option value="andhra pradesh">Andhra Pradesh</option>
+                  <option value="arunachal pradesh">Arunachal Pradesh</option>
+                  <option value="assam">Assam</option>
+                  <option value="bihar">Bihar</option>
+                  <option value="chhattisgarh">Chhattisgarh</option>
+                  <option value="goa">Goa</option>
+                  <option value="gujarat">Gujarat</option>
+                  <option value="haryana">Haryana</option>
+                  <option value="himachal pradesh">Himachal Pradesh</option>
+                  <option value="jammu and kashmir">Jammu and Kashmir</option>
+                  <option value="jharkhand">Jharkhand</option>
+                  <option value="karnataka">Karnataka</option>
+                  <option value="kerala">Kerala</option>
+                  <option value="madhya pradesh">Madhya Pradesh</option>
+                  <option value="maharashtra">Maharashtra</option>
+                  <option value="manipur">Manipur</option>
+                  <option value="meghalaya">Meghalaya</option>
+                  <option value="mizoram">Mizoram</option>
+                  <option value="nagaland">Nagaland</option>
+                  <option value="odisha">Odisha</option>
+                  <option value="punjab">Punjab</option>
+                  <option value="rajasthan">Rajasthan</option>
+                  <option value="sikkim">Sikkim</option>
+                  <option value="tamil nadu">Tamil Nadu</option>
+                  <option value="telangana">Telangana</option>
+                  <option value="tripura">Tripura</option>
+                  <option value="uttar pradesh">Uttar Pradesh</option>
+                  <option value="uttarakhand">Uttarakhand</option>
+                  <option value="west bengal">West Bengal</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <select class="form-select mb-3" id="districtSelect">
+                  <option value="">Select District...</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 text-end">
+            <button class="btn btn-primary" onclick="getCurrentLocation()">
+              <i class="bi bi-geo-alt"></i> Use Current Location
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Current Weather -->
+    <section class="mb-5">
+      <h2 class="text-center mb-4">Current Weather</h2>
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <div class="feature-card text-center p-4">
+            <h3 id="currentTemp">28°C</h3>
+            <p class="mb-2">Temperature</p>
+            <i class="bi bi-sun" style="font-size: 2rem; color: #ff9800;"></i>
+          </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+          <div class="feature-card text-center p-4">
+            <h3 id="currentHumidity">65%</h3>
+            <p class="mb-2">Humidity</p>
+            <i class="bi bi-droplet" style="font-size: 2rem; color: #2196f3;"></i>
+          </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+          <div class="feature-card text-center p-4">
+            <h3 id="currentWind">12 km/h</h3>
+            <p class="mb-2">Wind Speed</p>
+            <i class="bi bi-wind" style="font-size: 2rem; color: #4caf50;"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Day Forecast -->
+    <section class="mb-5">
+      <h2 class="text-center mb-4">5-Day Forecast</h2>
+      <div class="row" id="forecastContainer">
+        <div class="col-md-6 col-lg mb-3">
+          <div class="feature-card text-center p-3">
+            <h5>Today</h5>
+            <i class="bi bi-sun" style="font-size: 2rem; color: #ff9800;"></i>
+            <p class="mb-1">28°C / 20°C</p>
+            <small>Sunny</small>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg mb-3">
+          <div class="feature-card text-center p-3">
+            <h5>Tomorrow</h5>
+            <i class="bi bi-cloud-sun" style="font-size: 2rem; color: #ff9800;"></i>
+            <p class="mb-1">26°C / 19°C</p>
+            <small>Partly Cloudy</small>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg mb-3">
+          <div class="feature-card text-center p-3">
+            <h5>Wednesday</h5>
+            <i class="bi bi-cloud-rain" style="font-size: 2rem; color: #2196f3;"></i>
+            <p class="mb-1">24°C / 18°C</p>
+            <small>Rainy</small>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg mb-3">
+          <div class="feature-card text-center p-3">
+            <h5>Thursday</h5>
+            <i class="bi bi-cloud" style="font-size: 2rem; color: #607d8b;"></i>
+            <p class="mb-1">25°C / 19°C</p>
+            <small>Cloudy</small>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg mb-3">
+          <div class="feature-card text-center p-3">
+            <h5>Friday</h5>
+            <i class="bi bi-sun" style="font-size: 2rem; color: #ff9800;"></i>
+            <p class="mb-1">29°C / 21°C</p>
+            <small>Sunny</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Farming Recommendations -->
+    <section class="mb-5">
+      <h2 class="text-center mb-4">Farming Recommendations</h2>
+      <div class="feature-card p-4">
+        <div class="row">
+          <div class="col-lg-6">
+            <h4>🌾 This Week's Advice</h4>
+            <ul class="list-unstyled">
+              <li class="mb-2">✅ <strong>Planting:</strong> Good time for wheat sowing</li>
+              <li class="mb-2">⚠️ <strong>Irrigation:</strong> Increase watering due to dry weather</li>
+              <li class="mb-2">🌱 <strong>Fertilizer:</strong> Apply nitrogen fertilizer this week</li>
+              <li class="mb-2">🛡️ <strong>Pest Control:</strong> Watch for aphids in cotton fields</li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <h4>📊 Weather Impact</h4>
+            <div class="alert alert-info">
+              <strong>Good News:</strong> The upcoming rain will benefit rice crops. 
+              Consider harvesting mature crops before Thursday's rain.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seasonal Calendar -->
+    <section class="mb-5">
+      <h2 class="text-center mb-4">Seasonal Farming Calendar</h2>
+      <div class="feature-card p-4">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <div class="text-center p-3 border rounded">
+              <h5>🌾 Rabi Season</h5>
+              <p class="mb-1"><strong>Oct - Mar</strong></p>
+              <small>Wheat, Barley, Mustard</small>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="text-center p-3 border rounded">
+              <h5>🌱 Kharif Season</h5>
+              <p class="mb-1"><strong>Jun - Oct</strong></p>
+              <small>Rice, Cotton, Soybean</small>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="text-center p-3 border rounded">
+              <h5>🥬 Zaid Season</h5>
+              <p class="mb-1"><strong>Mar - Jun</strong></p>
+              <small>Vegetables, Fruits</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weather Alerts -->
+    <section class="mb-5">
+      <h2 class="text-center mb-4">Weather Alerts</h2>
+      <div class="feature-card p-4">
+        <div class="alert alert-warning">
+          <h4 class="alert-heading">⚠️ Heavy Rain Alert</h4>
+          <p>Heavy rainfall expected in your area on Wednesday. Secure your harvested crops and ensure proper drainage.</p>
+          <hr>
+          <p class="mb-0"><strong>Action Required:</strong> Move harvested crops to covered storage areas.</p>
+        </div>
+        <div class="alert alert-info">
+          <h4 class="alert-heading">🌡️ Temperature Advisory</h4>
+          <p>Temperatures will rise above 35°C next week. Ensure adequate irrigation for heat-sensitive crops.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="main-footer">
+    <div class="container">
+      <p>&copy; 2025 Farmer Support Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Location handling
+    function getCurrentLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+      } else {
+        alert("Geolocation is not supported by this browser.");
+      }
+    }
+
+    function showPosition(position) {
+      alert("Location accessed: " + position.coords.latitude + ", " + position.coords.longitude);
+      // Here you would typically fetch weather data for these coordinates
+    }
+
+    function showError(error) {
+      switch(error.code) {
+        case error.PERMISSION_DENIED:
+          alert("User denied the request for Geolocation.");
+          break;
+        case error.POSITION_UNAVAILABLE:
+          alert("Location information is unavailable.");
+          break;
+        case error.TIMEOUT:
+          alert("The request to get user location timed out.");
+          break;
+        default:
+          alert("An unknown error occurred.");
+          break;
+      }
+    }
+
+    // Comprehensive state and district data for all Indian states
+    const stateDistricts = {
+      'andhra pradesh': ['Anantapur', 'Chittoor', 'East Godavari', 'Guntur', 'Krishna', 'Kurnool', 'Nellore', 'Prakasam', 'Srikakulam', 'Visakhapatnam', 'Vizianagaram', 'West Godavari', 'YSR Kadapa'],
+      'arunachal pradesh': ['Anjaw', 'Changlang', 'Dibang Valley', 'East Kameng', 'East Siang', 'Kamle', 'Kra Daadi', 'Kurung Kumey', 'Lepa Rada', 'Lohit', 'Longding', 'Lower Dibang Valley', 'Lower Siang', 'Lower Subansiri', 'Namsai', 'Pakke Kessang', 'Papum Pare', 'Shi Yomi', 'Siang', 'Tawang', 'Tirap', 'Upper Siang', 'Upper Subansiri', 'West Kameng', 'West Siang'],
+      'assam': ['Baksa', 'Barpeta', 'Biswanath', 'Bongaigaon', 'Cachar', 'Charaideo', 'Chirang', 'Darrang', 'Dhemaji', 'Dhubri', 'Dibrugarh', 'Dima Hasao', 'Goalpara', 'Golaghat', 'Hailakandi', 'Hojai', 'Jorhat', 'Kamrup', 'Kamrup Metropolitan', 'Karbi Anglong', 'Karimganj', 'Kokrajhar', 'Lakhimpur', 'Majuli', 'Morigaon', 'Nagaon', 'Nalbari', 'Sivasagar', 'Sonitpur', 'South Salmara-Mankachar', 'Tinsukia', 'Udalguri', 'West Karbi Anglong'],
+      'bihar': ['Araria', 'Arwal', 'Aurangabad', 'Banka', 'Begusarai', 'Bhagalpur', 'Bhojpur', 'Buxar', 'Darbhanga', 'East Champaran', 'Gaya', 'Gopalganj', 'Jamui', 'Jehanabad', 'Kaimur', 'Katihar', 'Khagaria', 'Kishanganj', 'Lakhisarai', 'Madhepura', 'Madhubani', 'Munger', 'Muzaffarpur', 'Nalanda', 'Nawada', 'Patna', 'Purnia', 'Rohtas', 'Saharsa', 'Samastipur', 'Saran', 'Sheikhpura', 'Sheohar', 'Sitamarhi', 'Siwan', 'Supaul', 'Vaishali', 'West Champaran'],
+      'chhattisgarh': ['Balod', 'Baloda Bazar', 'Balrampur', 'Bastar', 'Bemetara', 'Bijapur', 'Bilaspur', 'Dantewada', 'Dhamtari', 'Durg', 'Gariaband', 'Gaurela-Pendra-Marwahi', 'Janjgir-Champa', 'Jashpur', 'Kabirdham', 'Kanker', 'Kondagaon', 'Korba', 'Koriya', 'Mahasamund', 'Manendragarh-Chirmiri-Bharatpur', 'Mohla-Manpur-Chauki', 'Mungeli', 'Narayanpur', 'Raigarh', 'Raipur', 'Rajnandgaon', 'Sukma', 'Surajpur', 'Surguja'],
+      'goa': ['North Goa', 'South Goa'],
+      'gujarat': ['Ahmedabad', 'Amreli', 'Anand', 'Aravalli', 'Banaskantha', 'Bharuch', 'Bhavnagar', 'Botad', 'Chhota Udaipur', 'Dahod', 'Dang', 'Devbhoomi Dwarka', 'Gandhinagar', 'Gir Somnath', 'Jamnagar', 'Junagadh', 'Kheda', 'Kutch', 'Mahisagar', 'Mehsana', 'Morbi', 'Narmada', 'Navsari', 'Panchmahal', 'Patan', 'Porbandar', 'Rajkot', 'Sabarkantha', 'Surat', 'Surendranagar', 'Tapi', 'Vadodara', 'Valsad'],
+      'haryana': ['Ambala', 'Bhiwani', 'Charkhi Dadri', 'Faridabad', 'Fatehabad', 'Gurugram', 'Hisar', 'Jhajjar', 'Jind', 'Kaithal', 'Karnal', 'Kurukshetra', 'Mahendragarh', 'Nuh', 'Palwal', 'Panchkula', 'Panipat', 'Rewari', 'Rohtak', 'Sirsa', 'Sonipat', 'Yamunanagar'],
+      'himachal pradesh': ['Bilaspur', 'Chamba', 'Hamirpur', 'Kangra', 'Kinnaur', 'Kullu', 'Lahaul and Spiti', 'Mandi', 'Shimla', 'Sirmaur', 'Solan', 'Una'],
+      'jammu and kashmir': ['Anantnag', 'Bandipora', 'Baramulla', 'Budgam', 'Doda', 'Ganderbal', 'Jammu', 'Kathua', 'Kishtwar', 'Kulgam', 'Kupwara', 'Poonch', 'Pulwama', 'Rajouri', 'Ramban', 'Reasi', 'Samba', 'Shopian', 'Srinagar', 'Udhampur'],
+      'jharkhand': ['Bokaro', 'Chatra', 'Deoghar', 'Dhanbad', 'Dumka', 'East Singhbhum', 'Garhwa', 'Giridih', 'Godda', 'Gumla', 'Hazaribagh', 'Jamtara', 'Khunti', 'Koderma', 'Latehar', 'Lohardaga', 'Pakur', 'Palamu', 'Ramgarh', 'Ranchi', 'Sahibganj', 'Seraikela-Kharsawan', 'Simdega', 'West Singhbhum'],
+      'karnataka': ['Bagalkot', 'Ballari', 'Belagavi', 'Bengaluru Rural', 'Bengaluru Urban', 'Bidar', 'Chamarajanagar', 'Chikkaballapur', 'Chikkamagaluru', 'Chitradurga', 'Dakshina Kannada', 'Davanagere', 'Dharwad', 'Gadag', 'Hassan', 'Haveri', 'Kalaburagi', 'Kodagu', 'Kolar', 'Koppal', 'Mandya', 'Mysuru', 'Raichur', 'Ramanagara', 'Shivamogga', 'Tumakuru', 'Udupi', 'Uttara Kannada', 'Vijayapura', 'Yadgir'],
+      'kerala': ['Alappuzha', 'Ernakulam', 'Idukki', 'Kannur', 'Kasaragod', 'Kollam', 'Kottayam', 'Kozhikode', 'Malappuram', 'Palakkad', 'Pathanamthitta', 'Thiruvananthapuram', 'Thrissur', 'Wayanad'],
+      'madhya pradesh': ['Agar Malwa', 'Alirajpur', 'Anuppur', 'Ashoknagar', 'Balaghat', 'Barwani', 'Betul', 'Bhind', 'Bhopal', 'Burhanpur', 'Chhatarpur', 'Chhindwara', 'Damoh', 'Datia', 'Dewas', 'Dhar', 'Dindori', 'Guna', 'Gwalior', 'Harda', 'Hoshangabad', 'Indore', 'Jabalpur', 'Jhabua', 'Katni', 'Khandwa', 'Khargone', 'Mandla', 'Mandsaur', 'Morena', 'Narsinghpur', 'Neemuch', 'Niwari', 'Panna', 'Raisen', 'Rajgarh', 'Ratlam', 'Rewa', 'Sagar', 'Satna', 'Sehore', 'Seoni', 'Shahdol', 'Shajapur', 'Sheopur', 'Shivpuri', 'Sidhi', 'Singrauli', 'Tikamgarh', 'Ujjain', 'Umaria', 'Vidisha'],
+      'maharashtra': ['Ahmednagar', 'Akola', 'Amravati', 'Aurangabad', 'Beed', 'Bhandara', 'Buldhana', 'Chandrapur', 'Dhule', 'Gadchiroli', 'Gondia', 'Hingoli', 'Jalgaon', 'Jalna', 'Kolhapur', 'Latur', 'Mumbai City', 'Mumbai Suburban', 'Nagpur', 'Nanded', 'Nandurbar', 'Nashik', 'Osmanabad', 'Palghar', 'Parbhani', 'Pune', 'Raigad', 'Ratnagiri', 'Sangli', 'Satara', 'Sindhudurg', 'Solapur', 'Thane', 'Wardha', 'Washim', 'Yavatmal'],
+      'manipur': ['Bishnupur', 'Chandel', 'Churachandpur', 'Imphal East', 'Imphal West', 'Jiribam', 'Kakching', 'Kamjong', 'Kangpokpi', 'Noney', 'Pherzawl', 'Senapati', 'Tamenglong', 'Tengnoupal', 'Thoubal', 'Ukhrul'],
+      'meghalaya': ['East Garo Hills', 'East Jaintia Hills', 'East Khasi Hills', 'North Garo Hills', 'Ri Bhoi', 'South Garo Hills', 'South West Garo Hills', 'South West Khasi Hills', 'West Garo Hills', 'West Jaintia Hills', 'West Khasi Hills'],
+      'mizoram': ['Aizawl', 'Champhai', 'Hnahthial', 'Khawzawl', 'Kolasib', 'Lawngtlai', 'Lunglei', 'Mamit', 'Saiha', 'Saitual', 'Serchhip'],
+      'nagaland': ['Dimapur', 'Kiphire', 'Kohima', 'Longleng', 'Mokokchung', 'Mon', 'Peren', 'Phek', 'Tuensang', 'Wokha', 'Zunheboto'],
+      'odisha': ['Angul', 'Balangir', 'Balasore', 'Bargarh', 'Bhadrak', 'Boudh', 'Cuttack', 'Deogarh', 'Dhenkanal', 'Gajapati', 'Ganjam', 'Jagatsinghpur', 'Jajpur', 'Jharsuguda', 'Kalahandi', 'Kandhamal', 'Kendrapara', 'Kendujhar', 'Khordha', 'Koraput', 'Malkangiri', 'Mayurbhanj', 'Nabarangpur', 'Nayagarh', 'Nuapada', 'Puri', 'Rayagada', 'Sambalpur', 'Subarnapur', 'Sundargarh'],
+      'punjab': ['Amritsar', 'Barnala', 'Bathinda', 'Faridkot', 'Fatehgarh Sahib', 'Fazilka', 'Ferozepur', 'Gurdaspur', 'Hoshiarpur', 'Jalandhar', 'Kapurthala', 'Ludhiana', 'Mansa', 'Moga', 'Muktsar', 'Pathankot', 'Patiala', 'Rupnagar', 'Sahibzada Ajit Singh Nagar', 'Sangrur', 'Shahid Bhagat Singh Nagar', 'Sri Muktsar Sahib', 'Tarn Taran'],
+      'rajasthan': ['Ajmer', 'Alwar', 'Banswara', 'Baran', 'Barmer', 'Bharatpur', 'Bhilwara', 'Bikaner', 'Bundi', 'Chittorgarh', 'Churu', 'Dausa', 'Dholpur', 'Dungarpur', 'Ganganagar', 'Hanumangarh', 'Jaipur', 'Jaisalmer', 'Jalore', 'Jhalawar', 'Jhunjhunu', 'Jodhpur', 'Karauli', 'Kota', 'Nagaur', 'Pali', 'Pratapgarh', 'Rajsamand', 'Sawai Madhopur', 'Sikar', 'Sirohi', 'Tonk', 'Udaipur'],
+      'sikkim': ['East Sikkim', 'North Sikkim', 'South Sikkim', 'West Sikkim'],
+      'tamil nadu': ['Ariyalur', 'Chengalpattu', 'Chennai', 'Coimbatore', 'Cuddalore', 'Dharmapuri', 'Dindigul', 'Erode', 'Kallakurichi', 'Kancheepuram', 'Kanyakumari', 'Karur', 'Krishnagiri', 'Madurai', 'Mayiladuthurai', 'Nagapattinam', 'Namakkal', 'Nilgiris', 'Perambalur', 'Pudukkottai', 'Ramanathapuram', 'Ranipet', 'Salem', 'Sivaganga', 'Tenkasi', 'Thanjavur', 'Theni', 'Thoothukudi', 'Tiruchirappalli', 'Tirunelveli', 'Tirupathur', 'Tiruppur', 'Tiruvallur', 'Tiruvannamalai', 'Tiruvarur', 'Vellore', 'Viluppuram', 'Virudhunagar'],
+      'telangana': ['Adilabad', 'Bhadradri Kothagudem', 'Hanamkonda', 'Hyderabad', 'Jagtial', 'Jangaon', 'Jayashankar Bhupalpally', 'Jogulamba Gadwal', 'Kamareddy', 'Karimnagar', 'Khammam', 'Kumuram Bheem', 'Mahabubabad', 'Mahbubnagar', 'Mancherial', 'Medak', 'Medchal-Malkajgiri', 'Mulugu', 'Nagarkurnool', 'Nalgonda', 'Narayanpet', 'Nirmal', 'Nizamabad', 'Peddapalli', 'Rajanna Sircilla', 'Ranga Reddy', 'Sangareddy', 'Siddipet', 'Suryapet', 'Vikarabad', 'Wanaparthy', 'Warangal', 'Yadadri Bhuvanagiri'],
+      'tripura': ['Dhalai', 'Gomati', 'Khowai', 'North Tripura', 'Sepahijala', 'South Tripura', 'Unakoti', 'West Tripura'],
+      'uttar pradesh': ['Agra', 'Aligarh', 'Ambedkar Nagar', 'Amethi', 'Amroha', 'Auraiya', 'Ayodhya', 'Azamgarh', 'Baghpat', 'Bahraich', 'Ballia', 'Balrampur', 'Banda', 'Barabanki', 'Bareilly', 'Basti', 'Bhadohi', 'Bijnor', 'Budaun', 'Bulandshahr', 'Chandauli', 'Chitrakoot', 'Deoria', 'Etah', 'Etawah', 'Farrukhabad', 'Fatehpur', 'Firozabad', 'Gautam Buddha Nagar', 'Ghaziabad', 'Ghazipur', 'Gonda', 'Gorakhpur', 'Hamirpur', 'Hapur', 'Hardoi', 'Hathras', 'Jalaun', 'Jaunpur', 'Jhansi', 'Kannauj', 'Kanpur Dehat', 'Kanpur Nagar', 'Kasganj', 'Kaushambi', 'Kheri', 'Kushinagar', 'Lalitpur', 'Lucknow', 'Maharajganj', 'Mahoba', 'Mainpuri', 'Mathura', 'Mau', 'Meerut', 'Mirzapur', 'Moradabad', 'Muzaffarnagar', 'Pilibhit', 'Pratapgarh', 'Prayagraj', 'Raebareli', 'Rampur', 'Saharanpur', 'Sambhal', 'Sant Kabir Nagar', 'Shahjahanpur', 'Shamli', 'Shrawasti', 'Siddharthnagar', 'Sitapur', 'Sonbhadra', 'Sultanpur', 'Unnao', 'Varanasi'],
+      'uttarakhand': ['Almora', 'Bageshwar', 'Chamoli', 'Champawat', 'Dehradun', 'Haridwar', 'Nainital', 'Pauri Garhwal', 'Pithoragarh', 'Rudraprayag', 'Tehri Garhwal', 'Udham Singh Nagar', 'Uttarkashi'],
+      'west bengal': ['Alipurduar', 'Bankura', 'Birbhum', 'Cooch Behar', 'Dakshin Dinajpur', 'Darjeeling', 'Hooghly', 'Howrah', 'Jalpaiguri', 'Jhargram', 'Kalimpong', 'Kolkata', 'Malda', 'Murshidabad', 'Nadia', 'North 24 Parganas', 'Paschim Bardhaman', 'Paschim Medinipur', 'Purba Bardhaman', 'Purba Medinipur', 'Purulia', 'South 24 Parganas', 'Uttar Dinajpur']
+    };
+
+    // Update districts based on state selection
+    document.getElementById('stateSelect').addEventListener('change', function() {
+      const state = this.value;
+      const districtSelect = document.getElementById('districtSelect');
+      districtSelect.innerHTML = '<option value="">Select District...</option>';
+      
+      if (state && stateDistricts[state]) {
+        stateDistricts[state].forEach(district => {
+          const option = document.createElement('option');
+          option.value = district.toLowerCase().replace(/\s+/g, '');
+          option.textContent = district;
+          districtSelect.appendChild(option);
+        });
+      }
+    });
+  </script>
+  <script>
+  function fetchWeatherForSelection() {
+    const stateSelect = document.getElementById('stateSelect');
+    const districtSelect = document.getElementById('districtSelect');
+
+    const state = stateSelect.options[stateSelect.selectedIndex].text;
+    const district = districtSelect.options[districtSelect.selectedIndex].text;
+
+    if (!state || !district || state === "Select State..." || district === "Select District...") {
+      return; // Don't run if not both selected
+    }
+
+    const locationQuery = encodeURIComponent(`${district}, ${state}, India`);
+
+    fetch(`https://wttr.in/${locationQuery}?format=j1`)
+      .then(res => res.json())
+      .then(data => {
+        const current = data.current_condition[0];
+
+        document.getElementById('currentTemp').textContent = `${current.temp_C}°C`;
+        document.getElementById('currentHumidity').textContent = `${current.humidity}%`;
+        document.getElementById('currentWind').textContent = `${current.windspeedKmph} km/h`;
+      })
+      .catch(err => {
+        console.error("Weather fetch failed:", err);
+      });
+  }
+
+  // Run when district is changed
+  document.getElementById('districtSelect').addEventListener('change', fetchWeatherForSelection);
+</script>
+
+</body>
+</html>

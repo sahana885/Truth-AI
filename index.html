@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🌾 AI-KRISHI SATHI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🌾 AI-KRISHI SATHI</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="market.html">Market</a></li>
+          <li class="nav-item"><a class="nav-link" href="weather.html">Weather</a></li>
+          <li class="nav-item"><a class="nav-link" href="agmarknet.html">Agmarknet</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="container text-center">
+      <h1>🌾 AI-KRISHI SATHI</h1>
+      <p>Get Crop Prices, Weather Forecast & View in your own language</p>
+      <div id="google_translate_element"></div>
+    </div>
+  </header>
+
+  <!-- Carousel -->
+  <div id="carousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner text-center">
+      <div class="carousel-item active p-4">
+        <h2>👨‍🌾 Welcome Farmer</h2>
+        <p>Ask questions through message</p>
+        <div id="aiBot">
+          <lottie-player src="https://lottie.host/2e33c39e-079e-41c2-bc2e-9f1d3f149f30/mEUxUVEZgy.json" background="transparent" speed="1" loop autoplay></lottie-player>
+        </div>
+      </div>
+      <div class="carousel-item p-4">
+        <h2>🌱 Check Live Market Prices</h2>
+        <p>Stay updated with daily rates</p>
+      </div>
+      <div class="carousel-item p-4">
+        <h2>🦠 Weather Forecast</h2>
+        <p>Helping farmers to plan agricultural activities</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container mt-5">
+    <!-- Crop Prices -->
+    <h2>🌽 Crop Prices</h2>
+    <div id="cropList" class="row"></div>
+
+    <!-- Disease Alerts -->
+    <h2 class="mt-5">🦠 Crop Disease Alerts</h2>
+    <div id="diseaseList" class="row"></div>
+
+    <!-- Sell Crop Form -->
+    <h2 class="mt-5">🛒 Sell Your Crop</h2>
+    <form id="sellCropForm">
+      <input type="text" name="cropName" class="form-control mb-2" placeholder="Crop Name" required />
+      <input type="number" name="price" class="form-control mb-2" placeholder="Price (₹)" required />
+      <input type="text" name="location" class="form-control mb-2" placeholder="Location" />
+      <textarea name="description" class="form-control mb-2" placeholder="Description"></textarea>
+      <input type="file" name="image" class="form-control mb-2" accept="image/*" />
+      <button type="submit" class="btn btn-outline-primary">Submit Crop</button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center p-3 mt-5 bg-light">
+    &copy; 2025 Farmer Support | Made with ❤️ for Indian Farmers
+  </footer>
+
+  <!-- JS Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+  <!-- Google Translate -->
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google_translate_element');
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <script>
+    // Dark mode toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      document.querySelector('.theme-toggle').textContent = newTheme === 'dark' ? '☀️' : '🌙';
+    }
+
+    // Load saved theme
+    document.addEventListener('DOMContentLoaded', function() {
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.querySelector('.theme-toggle').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Crop & disease data
+    const crops = [
+      { name: "Wheat", price: 2200, unit: "quintal", trend: "up", change: "+2.3%" },
+      { name: "Rice", price: 2100, unit: "quintal", trend: "up", change: "+1.8%" },
+      { name: "Sugarcane", price: 300, unit: "ton", trend: "down", change: "-0.5%" },
+      { name: "Cotton", price: 6200, unit: "quintal", trend: "up", change: "+3.1%" },
+      { name: "Tomato", price: 18, unit: "kg", trend: "down", change: "-2.1%" },
+    ];
+
+    const diseases = [
+      { crop: "Wheat", alert: "Rust Disease detected in northern regions.", severity: "high" },
+      { crop: "Rice", alert: "Bacterial Leaf Blight spreading in wetlands.", severity: "medium" },
+      { crop: "Tomato", alert: "Late blight due to excess humidity.", severity: "medium" },
+      { crop: "Sugarcane", alert: "Red rot seen in some southern districts.", severity: "low" },
+    ];
+
+    const cropList = document.getElementById("cropList");
+    crops.forEach(crop => {
+      cropList.innerHTML += `
+        <div class="col-md-4 mb-4">
+          <div class="feature-card">
+            <div class="card-body">
+              <h5 class="card-title">${crop.name}</h5>
+              <p class="card-text">Price: ₹${crop.price} per ${crop.unit}</p>
+              <p class="card-text">
+                <small class="${crop.trend === 'up' ? 'text-success' : 'text-danger'}">
+                  ${crop.trend === 'up' ? '↗️' : '↘️'} ${crop.change}
+                </small>
+              </p>
+            </div>
+          </div>
+        </div>`;
+    });
+
+    const diseaseList = document.getElementById("diseaseList");
+    diseases.forEach(d => {
+      const severityClass = d.severity === 'high' ? 'border-danger' :
+                            d.severity === 'medium' ? 'border-warning' : 'border-info';
+      diseaseList.innerHTML += `
+        <div class="col-md-6 mb-4">
+          <div class="feature-card ${severityClass}">
+            <div class="card-body">
+              <h5 class="card-title">${d.crop}</h5>
+              <p class="card-text">${d.alert}</p>
+              <span class="badge bg-${d.severity === 'high' ? 'danger' : d.severity === 'medium' ? 'warning' : 'info'}">
+                ${d.severity.toUpperCase()}
+              </span>
+            </div>
+          </div>
+        </div>`;
+    });
+
+    // Submit to Google Sheets
+    document.getElementById("sellCropForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const form = e.target;
+
+      fetch("https://script.google.com/macros/s/AKfycbybJDtkW3UUK3x2k-0tqmR8E6GNj6moQVLmA6s5CodnK1XK6QQy63MjbjzF9u0QHbI/exec", {
+        method: "POST",
+        body: JSON.stringify({
+          cropName: form.cropName.value,
+          price: form.price.value,
+          location: form.location.value,
+          description: form.description.value
+        })
+      })
+      .then(res => res.text())
+      .then(() => {
+        alert("✅ Crop submitted successfully!");
+        form.reset();
+      })
+      .catch(err => {
+        console.error(err);
+        alert("❌ Failed to submit crop.");
+      });
+    });
+  </script>
+</body>
+</html>

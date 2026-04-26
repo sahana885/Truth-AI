@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Analysis - Farmer Support Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" 
+      rel="stylesheet" 
+      integrity="sha384-ENjdO4Dr2bkBIFxQpeoY9FFzC4w2Arq+J9X9F9U7Ef0k1kEzZ1teFQ0kuFpRrN3b" 
+      crossorigin="anonymous">
+
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">🌾 AI-KRISHI SATHI</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link active" href="market.html">Market</a></li>
+          <li class="nav-item"><a class="nav-link" href="weather.html">Weather</a></li>
+          <li class="nav-item"><a class="nav-link" href="agmarknet.html">Agmarknet</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="container">
+      <h1>Market Analysis</h1>
+      <p>Real-time crop prices and market trends</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+<div class="container mt-5">
+  <!-- Market Overview -->
+  <section class="mb-5">
+    <h2 class="text-center mb-4">Market Overview</h2>
+
+    <!-- 🔥 IMPORTANT: EMPTY container -->
+    <div class="row" id="marketData"></div>
+</section>
+ 
+
+    <!-- Price Tracker -->
+    <section class="mb-5">
+      <h2 class="text-center mb-4">Live Price Tracker</h2>
+      <div class="feature-card p-4">
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead class="table-success">
+              <tr>
+                <th>Crop</th>
+                <th>Current Price</th>
+                <th>Change</th>
+                <th>Market</th>
+                <th>Last Updated</th>
+              </tr>
+            </thead>
+            <tbody id="priceTable">
+              <tr>
+                <td><strong>Wheat</strong></td>
+                <td>₹2,200</td>
+                <td><span class="text-success">+₹50</span></td>
+                <td>Delhi Mandi</td>
+                <td>2 hours ago</td>
+              </tr>
+              <tr>
+                <td><strong>Rice</strong></td>
+                <td>₹2,100</td>
+                <td><span class="text-success">+₹30</span></td>
+                <td>Punjab Mandi</td>
+                <td>1 hour ago</td>
+              </tr>
+              <tr>
+                <td><strong>Cotton</strong></td>
+                <td>₹6,200</td>
+                <td><span class="text-success">+₹180</span></td>
+                <td>Gujarat Mandi</td>
+                <td>3 hours ago</td>
+              </tr>
+              <tr>
+                <td><strong>Tomato</strong></td>
+                <td>₹18</td>
+                <td><span class="text-danger">-₹2</span></td>
+                <td>Mumbai Mandi</td>
+                <td>30 minutes ago</td>
+              </tr>
+              <tr>
+                <td><strong>Potato</strong></td>
+                <td>₹25</td>
+                <td><span class="text-success">+₹1</span></td>
+                <td>UP Mandi</td>
+                <td>1 hour ago</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+   <!-- Market Trends -->
+<section class="mb-5">
+  <h2 class="text-center mb-4">Market Trends</h2>
+
+  <!-- Dropdowns -->
+  <div class="row mb-3">
+    <div class="col-6">
+      <select id="stateSelect" class="form-select">
+        <option value="Tamil Nadu">Tamil Nadu</option>
+        <option value="Punjab">Punjab</option>
+      </select>
+    </div>
+
+    <div class="col-6">
+      <select id="cropSelect" class="form-select">
+        <option value="Wheat">Wheat</option>
+        <option value="Rice">Rice</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <canvas id="priceChart"></canvas>
+</section>
+
+    <!-- Insights -->
+    <div class="col-lg-6 mb-4">
+      <div class="feature-card p-4">
+        <h3 class="mb-3">Seasonal Insights</h3>
+        <ul class="list-unstyled">
+          <li>✅ Wheat: Prices expected to rise</li>
+          <li>✅ Rice: Stable demand</li>
+          <li>⚠️ Cotton: Monitor weather</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+    <!-- Crop Comparison -->
+    <section class="mb-5">
+      <h2 class="text-center mb-4">Crop Comparison Tool</h2>
+      <div class="feature-card p-4">
+        <div class="row">
+          <div class="col-md-6">
+            <h5>Select Crop 1</h5>
+            <select class="form-select mb-3">
+              <option value="">Choose crop...</option>
+              <option value="wheat">Wheat</option>
+              <option value="rice">Rice</option>
+              <option value="cotton">Cotton</option>
+              <option value="tomato">Tomato</option>
+              <option value="potato">Potato</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <h5>Select Crop 2</h5>
+            <select class="form-select mb-3">
+              <option value="">Choose crop...</option>
+              <option value="wheat">Wheat</option>
+              <option value="rice">Rice</option>
+              <option value="cotton">Cotton</option>
+              <option value="tomato">Tomato</option>
+              <option value="potato">Potato</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary">Compare Prices</button>
+      </div>
+    </section>
+
+    <!-- Market Alerts -->
+    <section class="mb-5">
+      <h2 class="text-center mb-4">Market Alerts</h2>
+      <div class="feature-card p-4">
+        <div class="alert alert-warning" role="alert">
+          <h4 class="alert-heading">⚠️ Weather Alert</h4>
+          <p>Heavy rainfall expected in Punjab region next week. Wheat prices may be affected.</p>
+          <hr>
+          <p class="mb-0">Monitor your crops and consider selling before the rain hits.</p>
+        </div>
+        <div class="alert alert-info" role="alert">
+          <h4 class="alert-heading">📈 Price Alert</h4>
+          <p>Cotton prices have increased by 5% in the last 24 hours. Good time to sell!</p>
+        </div>
+      </div>
+    </section>
+
+    
+  <!-- Header -->
+  <header class="main-header">
+    <div class="container">
+      <h1>Market Analysis</h1>
+      <p>Detailed trends and analytics for crop prices</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container mt-5">
+    <section>
+      <h2>Price Trends</h2>
+      <canvas id="priceChart" width="400" height="200"></canvas>
+    </section>
+
+    <section class="mt-5">
+      <h2>Market Insights</h2>
+      <p>Stay informed with expert analysis and market news.</p>
+      <ul>
+        <li>Wheat prices expected to rise due to lower supply.</li>
+        <li>Rice demand increasing in urban areas.</li>
+        <li>Tomato prices fluctuating due to seasonal changes.</li>
+      </ul>
+    </section>
+  </div>
+
+
+  <!-- Buyer Area: Products for Sale -->
+<section class="mt-5 mb-5">
+  <div class="container">
+    <h2 class="text-center mb-4">🛒 Buyer Area - Crops Available</h2>
+    <div class="row g-4">
+
+      <!-- Product 1: Wheat -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Vehn%C3%A4pelto_6.jpg/1200px-Vehn%C3%A4pelto_6.jpg" class="card-img-top" alt="Wheat">
+          <div class="card-body">
+            <h5 class="card-title">Wheat</h5>
+            <p class="card-text">₹2,200/quintal</p>
+            <button class="btn btn-outline-success w-100" data-bs-toggle="modal" data-bs-target="#wheatModal">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2: Rice -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src=https://cdn.prod.website-files.com/66e9e86e939e026869639119/66fc4e47b5d69fb0deb88654_iStock-153737841-scaled.jpeg class="card-img-top" alt="Rice">
+          <div class="card-body">
+            <h5 class="card-title">Rice</h5>
+            <p class="card-text">₹2,100/quintal</p>
+            <button class="btn btn-outline-success w-100" data-bs-toggle="modal" data-bs-target="#riceModal">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3: Tomato -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src=https://media.post.rvohealth.io/wp-content/uploads/2020/09/AN313-Tomatoes-732x549-Thumb-732x549.jpg class="card-img-top" alt="Tomato">
+          <div class="card-body">
+            <h5 class="card-title">Tomato</h5>
+            <p class="card-text">₹18/kg</p>
+            <button class="btn btn-outline-success w-100" data-bs-toggle="modal" data-bs-target="#tomatoModal">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4: Potato -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRm66uAQ2fYFBM5d2nwft3CW1U1tuYzjxeF995Zg60wr1tZA3b8CsSZpGMV4rgtHCChI5s&usqp=CAU"card-img-top" alt="Potato">
+          <div class="card-body">
+            <h5 class="card-title">Potato</h5>
+            <p class="card-text">₹25/kg</p>
+            <button class="btn btn-outline-success w-100" data-bs-toggle="modal" data-bs-target="#potatoModal">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5: Onion -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src=https://plantix.net/en/library/assets/custom/crop-images/onion.jpeg class="card-img-top" alt="Onion">
+          <div class="card-body">
+            <h5 class="card-title">Onion</h5>
+            <p class="card-text">₹30/kg</p>
+            <button class="btn btn-outline-success w-100" data-bs-toggle="modal" data-bs-target="#onionModal">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6: Cotton -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src=https://rukminim2.flixcart.com/image/850/1000/xif0q/plant-seed/m/z/w/8-1cotton-seeds-hybrid4d-wequality-original-imagsgv49yfcghfe.jpeg?q=20&crop=false class="card-img-top" alt="Cotton">
+          <div class="card-body">
+            <h5 class="card-title">Cotton</h5>
+            <p class="card-text">₹6,200/quintal</p>
+            <button class="btn btn-outline-success w-100" data-bs-toggle="modal" data-bs-target="#cottonModal">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 7: Sugarcane -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="https://www.mahagro.com/cdn/shop/articles/iStock_000063947343_Medium_4e1c882b-faf0-4487-b45b-c2b557d32442.jpg?v=1541408129class="card-img-top" alt="Sugarcane">
+          <div class="card-body">
+            <h5 class="card-title">Sugarcane</h5>
+            <p class="card-text">₹3,500/quintal</p>
+            <button class="btn btn-outline-success w-100" data-bs-toggle="modal" data-bs-target="#sugarcaneModal">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 8: Maize -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="https://www.peptechbio.com/wp-content/uploads/2023/09/wouter-supardi-salari-HE_MjmWh9eQ-unsplash-scaled.jpg" class="card-img-top" alt="Maize">
+          <div class="card-body">
+            <h5 class="card-title">Maize</h5>
+            <p class="card-text">₹1,800/quintal</p>
+            <button class="btn btn-outline-success w-100" data-bs-toggle="modal" data-bs-target="#maizeModal">View Details</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+  <footer class="main-footer">
+    <div class="container">
+      <p>&copy; 2025 Farmer Support Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx = document.getElementById('priceChart').getContext('2d');
+    const priceChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+        datasets: [{
+          label: 'Wheat Price (₹/quintal)',
+          data: [2100, 2150, 2200, 2250, 2300, 2350, 2400],
+          borderColor: 'rgba(47, 125, 50, 1)',
+          backgroundColor: 'rgba(47, 125, 50, 0.2)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: false
+          }
+        }
+      }
+    });
+  </script>
+
+
+<!-- Wheat Modal -->
+<div class="modal fade" id="wheatModal" tabindex="-1" aria-labelledby="wheatModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="wheatModalLabel">Wheat Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Price:</strong> ₹2,200/quintal</p>
+        <p><strong>Available Quantity:</strong> 50 quintals</p>
+        <p><strong>Location:</strong> Punjab</p>
+        <p><strong>Seller:</strong> Rajinder Singh</p>
+        <p><strong>Contact:</strong> +91-9876543210</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Rice Modal -->
+<div class="modal fade" id="riceModal" tabindex="-1" aria-labelledby="riceModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="riceModalLabel">Rice Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Price:</strong> ₹2,100/quintal</p>
+        <p><strong>Available Quantity:</strong> 30 quintals</p>
+        <p><strong>Location:</strong> Haryana</p>
+        <p><strong>Seller:</strong> Anita Devi</p>
+        <p><strong>Contact:</strong> +91-9123456780</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Potato Modal -->
+<div class="modal fade" id="potatoModal" tabindex="-1" aria-labelledby="potatoModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="potatoModalLabel">Potato Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Price:</strong> ₹25/kg</p>
+        <p><strong>Available Quantity:</strong> 1,000 kg</p>
+        <p><strong>Location:</strong> Uttar Pradesh</p>
+        <p><strong>Seller:</strong> Manoj Yadav</p>
+        <p><strong>Contact:</strong> +91-9123456711</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Onion Modal -->
+<div class="modal fade" id="onionModal" tabindex="-1" aria-labelledby="onionModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="onionModalLabel">Onion Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Price:</strong> ₹30/kg</p>
+        <p><strong>Available Quantity:</strong> 700 kg</p>
+        <p><strong>Location:</strong> Nashik, Maharashtra</p>
+        <p><strong>Seller:</strong> Ravi Shinde</p>
+        <p><strong>Contact:</strong> +91-9012123456</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cotton Modal -->
+<div class="modal fade" id="cottonModal" tabindex="-1" aria-labelledby="cottonModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="cottonModalLabel">Cotton Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Price:</strong> ₹6,200/quintal</p>
+        <p><strong>Available Quantity:</strong> 40 quintals</p>
+        <p><strong>Location:</strong> Gujarat</p>
+        <p><strong>Seller:</strong> Mehul Patel</p>
+        <p><strong>Contact:</strong> +91-9988776655</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sugarcane Modal -->
+<div class="modal fade" id="sugarcaneModal" tabindex="-1" aria-labelledby="sugarcaneModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="sugarcaneModalLabel">Sugarcane Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Price:</strong> ₹3,500/quintal</p>
+        <p><strong>Available Quantity:</strong> 500 quintals</p>
+        <p><strong>Location:</strong> Maharashtra</p>
+        <p><strong>Seller:</strong> Sunil More</p>
+        <p><strong>Contact:</strong> +91-9876543210</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Maize Modal -->
+<div class="modal fade" id="maizeModal" tabindex="-1" aria-labelledby="maizeModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="maizeModalLabel">Maize Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Price:</strong> ₹1,800/quintal</p>
+        <p><strong>Available Quantity:</strong> 1,200 quintals</p>
+        <p><strong>Location:</strong> Karnataka</p>
+        <p><strong>Seller:</strong> Anil Kumar</p>
+        <p><strong>Contact:</strong> +91-9123456789</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Tomato Modal -->
+<div class="modal fade" id="tomatoModal" tabindex="-1" aria-labelledby="tomatoModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="tomatoModalLabel">Tomato Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Price:</strong> ₹18/kg</p>
+        <p><strong>Available Quantity:</strong> 500 kg</p>
+        <p><strong>Location:</strong> Maharashtra</p>
+        <p><strong>Seller:</strong> Devendra Patil</p>
+        <p><strong>Contact:</strong> +91-9012345678</p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Bootstrap 5.3.0 Bundle JS (includes Popper for modals/tooltips) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-QWV8aGpSR1A3Xx4Bcg7FgoIv+K0VpzOmpx6I0G+XQFnA3NY/sjw45kIhssJVD8c1" 
+        crossorigin="anonymous"></script>
+<script>
+const API = "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070";
+const KEY = "579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b";
+
+async function loadMarketData() {
+  const container = document.getElementById("marketData");
+
+  try {
+    const res = await fetch(`${API}?api-key=${KEY}&format=json&limit=50`);
+    const data = await res.json();
+
+    if (!data.records || data.records.length === 0) {
+      container.innerHTML = "<p class='text-center'>No data available</p>";
+      return;
+    }
+
+    container.innerHTML = "";
+
+    // 🔥 Show 4 cards
+    data.records.slice(0, 4).forEach(item => {
+      container.innerHTML += `
+        <div class="col-md-3 mb-4">
+          <div class="card shadow text-center p-4">
+            <h3 class="text-success">₹${item.modal_price}</h3>
+            <p class="mb-1 fw-bold">${item.commodity}</p>
+            <small class="text-muted">${item.market}, ${item.state}</small>
+          </div>
+        </div>
+      `;
+    });
+
+  } catch (error) {
+    console.error("Error:", error);
+    container.innerHTML = "<p class='text-center text-danger'>Failed to load data</p>";
+  }
+}
+
+// Load on page open
+document.addEventListener("DOMContentLoaded", loadMarketData);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+</html>
